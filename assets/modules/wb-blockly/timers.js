@@ -59,9 +59,6 @@ function duration(deviceId) {
 }
 
 function defineDevice(deviceId, name) {
-  if (getDevice(deviceId)) {
-    return;
-  }
   defineVirtualDevice(deviceId, {
     title: "Таймер: " + name,
     cells: {

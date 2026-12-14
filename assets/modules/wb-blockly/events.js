@@ -624,9 +624,6 @@ function defineDevice(id, title, stepCount) {
     };
   }
 
-  if (getDevice(id)) {
-    return;
-  }
   defineVirtualDevice(id, { title: "Событие: " + title, cells: cells });
 }
 
