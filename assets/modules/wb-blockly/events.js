@@ -574,13 +574,13 @@ function defineDevice(id, title, stepCount) {
     state: {
       title: "Состояние",
       type: "text",
-      readonly: false,
+      readonly: true,
       value: "ждёт"
     },
     step: {
       title: "Текущий шаг",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: 0,
       min: 0,
       max: 1000
@@ -588,7 +588,7 @@ function defineDevice(id, title, stepCount) {
     steps: {
       title: "Всего шагов",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: stepCount,
       min: 0,
       max: 1000
@@ -596,7 +596,7 @@ function defineDevice(id, title, stepCount) {
     at: {
       title: "Последнее срабатывание",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: 0,
       min: 0,
       max: 864000000000000
@@ -604,7 +604,7 @@ function defineDevice(id, title, stepCount) {
     count: {
       title: "Срабатываний",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: 0,
       min: 0,
       max: 1000000000
@@ -612,7 +612,7 @@ function defineDevice(id, title, stepCount) {
     saved: {
       title: "Служебное состояние",
       type: "text",
-      readonly: false,
+      readonly: true,
       value: ""
     }
   };
@@ -621,7 +621,7 @@ function defineDevice(id, title, stepCount) {
     cells["step_" + number] = {
       title: "Шаг " + number,
       type: "text",
-      readonly: false,
+      readonly: true,
       value: "ждёт"
     };
   }

@@ -65,7 +65,7 @@ function defineDevice(deviceId, name) {
     at: {
       title: "Время срабатывания",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: 0,
       min: 0,
       max: 864000000000000
@@ -73,7 +73,7 @@ function defineDevice(deviceId, name) {
     dur: {
       title: "Длительность",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: 0,
       min: 0,
       max: 864000000000000,
@@ -82,7 +82,7 @@ function defineDevice(deviceId, name) {
     left: {
       title: "Осталось",
       type: "value",
-      readonly: false,
+      readonly: true,
       value: 0,
       min: 0,
       max: 864000000000000,
@@ -91,7 +91,7 @@ function defineDevice(deviceId, name) {
     human: {
       title: "Сработает",
       type: "text",
-      readonly: false,
+      readonly: true,
       value: ""
     }
   });
@@ -143,8 +143,8 @@ exports.tick = function (handlers) {
     if (at > 0 && at <= current) {
       dev[deviceId + "/at"] = 0;
       refresh(deviceId);
-      // Если запись в at не прошла (ячейка readonly), не дёргаем обработчик
-      // каждую секунду: срабатываем один раз на каждый дедлайн.
+      // Если запись в at не прошла (контрол недоступен), не дёргаем
+      // обработчик каждую секунду: срабатываем один раз на каждый дедлайн.
       if (firedAt[deviceId] !== at) {
         firedAt[deviceId] = at;
         handlers[deviceId]();

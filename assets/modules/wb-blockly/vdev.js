@@ -5,81 +5,60 @@
 
 exports.apiVersion = 1;
 
-function findControl(path) {
+function findControl(deviceId, cellId) {
   if (typeof getControl !== "function") {
     return null;
   }
   try {
-    return getControl(path);
+    return getControl(deviceId + "/" + cellId);
   } catch (error) {
     return null;
   }
 }
 
-function isReadonly(control) {
+function syncReadonly(control, spec) {
+  if (typeof spec.readonly !== "boolean") {
+    return;
+  }
   if (typeof control.getReadonly !== "function") {
-    return true;
+    return;
+  }
+  if (typeof control.setReadonly !== "function") {
+    return;
   }
   try {
-    return !!control.getReadonly();
+    if (!!control.getReadonly() !== spec.readonly) {
+      control.setReadonly(spec.readonly);
+    }
   } catch (error) {
-    return true;
+    // старые версии wb-rules могут не уметь менять readonly на лету
   }
 }
 
-function controlType(control) {
-  if (typeof control.getType !== "function") {
-    return null;
+// Создаёт устройство с описанными ячейками, а у существующего добавляет
+// недостающие ячейки и приводит readonly к схеме.
+// readonly запрещает менять ячейку снаружи (MQTT, веб-интерфейс),
+// самому модулю wb-rules писать в неё через dev[...] это не мешает.
+exports.ensure = function (deviceId, title, cells) {
+  var device = getDevice(deviceId);
+  if (!device) {
+    defineVirtualDevice(deviceId, { title: title, cells: cells });
+    return;
   }
-  try {
-    return control.getType();
-  } catch (error) {
-    return null;
-  }
-}
 
-// Расхождение существующего устройства с описанной схемой.
-function isOutdated(deviceId, cells) {
   for (var cellId in cells) {
     if (!cells.hasOwnProperty(cellId)) {
       continue;
     }
 
     var spec = cells[cellId];
-    var control = findControl(deviceId + "/" + cellId);
-
+    var control = findControl(deviceId, cellId);
     if (!control) {
-      return true;
+      if (typeof device.addControl === "function") {
+        device.addControl(cellId, spec);
+      }
+      continue;
     }
-
-    if (spec.type && controlType(control) && controlType(control) !== spec.type) {
-      return true;
-    }
-
-    // Ячейку пишет модуль, а wb-rules отбрасывает записи в readonly-контрол.
-    if (spec.readonly === false && isReadonly(control)) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-// Приводит устройство к описанной схеме. Если существующее устройство ей не
-// соответствует (например, создано прошлой версией модуля с readonly-ячейками),
-// оно пересоздаётся: значения ячеек wb-rules хранит и восстанавливает сам.
-exports.ensure = function (deviceId, title, cells) {
-  var device = getDevice(deviceId);
-
-  if (device && isOutdated(deviceId, cells)) {
-    if (typeof removeVirtualDevice === "function") {
-      removeVirtualDevice(deviceId);
-    }
-    device = null;
-    log("wb-blockly: " + deviceId + " пересоздано по схеме модуля");
-  }
-
-  if (!device) {
-    defineVirtualDevice(deviceId, { title: title, cells: cells });
+    syncReadonly(control, spec);
   }
 };
