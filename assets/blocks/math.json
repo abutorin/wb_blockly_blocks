@@ -40,6 +40,39 @@
       "colour": 230,
       "tooltip": "Наименьшее из подключённых значений (Math.min). Кнопка «+» добавляет ещё значение",
       "mutator": "extendable_items"
+    },
+    {
+      "type": "math_abs",
+      "message0": "Модуль числа %1",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "NUMBER",
+          "check": "Number"
+        }
+      ],
+      "output": "Number",
+      "colour": 230,
+      "tooltip": "Модуль числа (Math.abs)"
+    },
+    {
+      "type": "math_number_round_to",
+      "message0": "Округлить %1 до %2 знаков",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "VALUE",
+          "check": "Number"
+        },
+        {
+          "type": "input_value",
+          "name": "DIGITS",
+          "check": "Number"
+        }
+      ],
+      "output": "Number",
+      "colour": 230,
+      "tooltip": "Округлить число до N знаков после запятой (Number(x.toFixed(n)))"
     }
   ],
   "toolbox": {
@@ -53,6 +86,14 @@
       {
         "kind": "block",
         "type": "math_min"
+      },
+      {
+        "kind": "block",
+        "type": "math_abs"
+      },
+      {
+        "kind": "block",
+        "type": "math_number_round_to"
       }
     ]
   }

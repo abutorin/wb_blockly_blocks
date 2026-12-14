@@ -1,4 +1,4 @@
-// Встроенные блоки: «Максимум из …» и «Минимум из …».
+// Встроенные блоки: «Максимум из …», «Минимум из …», «Модуль числа» и округление до N знаков.
 // Кнопка «+» и удаление значений — общий мутатор extendable_items из группы logic,
 // поэтому эта группа должна загружаться после неё (порядок задан в manifest.json).
 // Новые входы наследуют тип первого входа, поэтому здесь они числовые, а не Boolean.
@@ -30,5 +30,24 @@ export function register({ generator }) {
   generator.forBlock['math_min'] = function (block) {
     const items = collectItems(generator, block);
     return ['Math.min(' + items.join(', ') + ')', generator.ORDER_FUNCTION_CALL];
+  };
+
+  generator.forBlock['math_abs'] = function (block) {
+    const value =
+      generator.valueToCode(block, 'NUMBER', generator.ORDER_NONE) || '0';
+    return ['Math.abs(' + value + ')', generator.ORDER_FUNCTION_CALL];
+  };
+
+  generator.forBlock['math_number_round_to'] = function (block) {
+    const value =
+      generator.valueToCode(block, 'VALUE', generator.ORDER_NONE) || '0';
+    const digits =
+      generator.valueToCode(block, 'DIGITS', generator.ORDER_NONE) || '0';
+    // Скобки вокруг значения обязательны: иначе у числового литерала
+    // получится 5.toFixed(2) — синтаксическая ошибка.
+    return [
+      'Number((' + value + ').toFixed(' + digits + '))',
+      generator.ORDER_FUNCTION_CALL,
+    ];
   };
 }
