@@ -8,8 +8,6 @@
 // Группы: seq — контроль следующего шага начинается после предыдущего,
 // and — все шаги контролируются одновременно, or — достаточно любого.
 
-var vdev = require("wb-blockly/vdev");
-
 exports.apiVersion = 1;
 
 var specs = {};
@@ -626,7 +624,10 @@ function defineDevice(id, title, stepCount) {
     };
   }
 
-  vdev.ensure(id, "Событие: " + title, cells);
+  if (getDevice(id)) {
+    return;
+  }
+  defineVirtualDevice(id, { title: "Событие: " + title, cells: cells });
 }
 
 function restore(id) {

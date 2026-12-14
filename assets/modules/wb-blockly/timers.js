@@ -3,8 +3,6 @@
 // подключается из правил: var __wbTimers = require("wb-blockly/timers");
 // Код намеренно на ECMAScript 5 — так же, как остальные правила wb-rules.
 
-var vdev = require("wb-blockly/vdev");
-
 exports.apiVersion = 1;
 
 var firedAt = {};
@@ -61,38 +59,44 @@ function duration(deviceId) {
 }
 
 function defineDevice(deviceId, name) {
-  vdev.ensure(deviceId, "Таймер: " + name, {
-    at: {
-      title: "Время срабатывания",
-      type: "value",
-      readonly: true,
-      value: 0,
-      min: 0,
-      max: 864000000000000
-    },
-    dur: {
-      title: "Длительность",
-      type: "value",
-      readonly: true,
-      value: 0,
-      min: 0,
-      max: 864000000000000,
-      units: "s"
-    },
-    left: {
-      title: "Осталось",
-      type: "value",
-      readonly: true,
-      value: 0,
-      min: 0,
-      max: 864000000000000,
-      units: "s"
-    },
-    human: {
-      title: "Сработает",
-      type: "text",
-      readonly: true,
-      value: ""
+  if (getDevice(deviceId)) {
+    return;
+  }
+  defineVirtualDevice(deviceId, {
+    title: "Таймер: " + name,
+    cells: {
+      at: {
+        title: "Время срабатывания",
+        type: "value",
+        readonly: true,
+        value: 0,
+        min: 0,
+        max: 864000000000000
+      },
+      dur: {
+        title: "Длительность",
+        type: "value",
+        readonly: true,
+        value: 0,
+        min: 0,
+        max: 864000000000000,
+        units: "s"
+      },
+      left: {
+        title: "Осталось",
+        type: "value",
+        readonly: true,
+        value: 0,
+        min: 0,
+        max: 864000000000000,
+        units: "s"
+      },
+      human: {
+        title: "Сработает",
+        type: "text",
+        readonly: true,
+        value: ""
+      }
     }
   });
 }
